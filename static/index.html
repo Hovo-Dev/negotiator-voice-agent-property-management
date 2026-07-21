@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Negotiator</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>The Negotiator</h1>
+    </div>
+    <p class="tagline">Voice agents that call, compare, and haggle your maintenance vendors — never overpay again.</p>
+  </header>
+
+  <main class="wrap">
+    <!-- Step 1: Estimator -->
+    <section class="card" id="estimator">
+      <div class="step-head"><span class="num">1</span><h2>Estimator — the job</h2></div>
+      <div id="job-empty" class="muted">
+        <p>Load the pre-baked repair job to run the demo, or describe a job to build a spec.</p>
+        <div class="row">
+          <button class="btn primary" id="btn-seed">Load demo job</button>
+        </div>
+        <textarea id="intake-text" class="intake" placeholder="…or describe a job: 'Tenant's AC runs but won't cool, 2-bed unit in Charlotte'"></textarea>
+        <div class="row"><button class="btn" id="btn-intake">Build spec from text</button></div>
+      </div>
+      <div id="job-card" class="hidden">
+        <div class="job-grid" id="job-fields"></div>
+        <div id="gaps" class="gaps hidden">
+          <div class="followup" id="followup"></div>
+          <textarea id="refine-text" class="intake" placeholder="Answer the questions above in one line…"></textarea>
+          <div class="row"><button class="btn" id="btn-refine">Add details</button></div>
+        </div>
+        <div class="row">
+          <span class="pill" id="job-status-pill">draft</span>
+          <button class="btn primary" id="btn-confirm">Confirm spec</button>
+          <button class="btn ghost" id="btn-reset">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Consent -->
+    <section class="card" id="consent-section">
+      <div class="step-head"><span class="num">2</span><h2>Consent — authorize outreach</h2></div>
+      <div id="consent-empty" class="muted"><p>Confirm the job spec first — then authorize which vendors may be called.</p></div>
+      <div id="consent-card" class="hidden">
+        <p class="consent-statement" id="consent-statement"></p>
+        <label class="consent-check">
+          <input type="checkbox" id="consent-checkbox" />
+          <span>I authorize calling these vendors on the customer's behalf.</span>
+        </label>
+        <div class="row">
+          <span class="pill" id="consent-status-pill">not granted</span>
+          <button class="btn primary" id="btn-consent" disabled>Authorize calls</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Caller -->
+    <section class="card" id="caller">
+      <div class="step-head"><span class="num">3</span><h2>Caller — live negotiation</h2></div>
+      <div class="row">
+        <button class="btn primary" id="btn-negotiate" disabled>Start calls (simulated)</button>
+        <button class="btn" id="btn-live" disabled>Start live calls (voice)</button>
+        <span class="phase-label" id="phase-label"></span>
+      </div>
+      <div id="live-panel" class="live-panel hidden"></div>
+      <div class="calls" id="calls"></div>
+    </section>
+
+    <!-- Step 4: Closer -->
+    <section class="card" id="closer">
+      <div class="step-head"><span class="num">4</span><h2>Closer — ranked report</h2></div>
+      <div id="report-empty" class="muted"><p>The ranked comparison, red flags, and recommendation appear here once the calls finish.</p></div>
+      <div id="report" class="hidden">
+        <div class="recommendation" id="recommendation"></div>
+        <div id="flags"></div>
+        <table class="ranktable">
+          <thead><tr><th>#</th><th>Vendor</th><th>Total</th><th>Notes</th></tr></thead>
+          <tbody id="rank-body"></tbody>
+        </table>
+        <div id="unresolved"></div>
+        <details class="evidence">
+          <summary>Call transcripts &amp; conversation evidence</summary>
+          <div id="evidence"></div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/live.js"></script>
+</body>
+</html>

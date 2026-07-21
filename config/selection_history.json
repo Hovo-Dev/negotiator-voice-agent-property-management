@@ -1,0 +1,15 @@
+{
+  "_comment": "Past vendor awards for this property manager. Feeds check_vendor_favoritism(): a vendor that keeps winning selection despite rarely being the lowest bid is flagged as a possible favoritism/kickback signal. This is the product's unique differentiator. Purely historical data.",
+  "awards": [
+    { "job_id": "H-1001", "date": "2026-02-11", "category": "hvac", "awarded_to": "Piedmont Air Solutions", "awarded_total": 610, "lowest_bidder": "Queen City HVAC", "lowest_total": 355 },
+    { "job_id": "H-1007", "date": "2026-03-02", "category": "hvac", "awarded_to": "Piedmont Air Solutions", "awarded_total": 590, "lowest_bidder": "CoolFlow Mechanical", "lowest_total": 540 },
+    { "job_id": "H-1012", "date": "2026-03-19", "category": "hvac", "awarded_to": "Piedmont Air Solutions", "awarded_total": 640, "lowest_bidder": "Queen City HVAC", "lowest_total": 330 },
+    { "job_id": "H-1018", "date": "2026-04-05", "category": "hvac", "awarded_to": "Piedmont Air Solutions", "awarded_total": 575, "lowest_bidder": "Piedmont Air Solutions", "lowest_total": 575 },
+    { "job_id": "H-1024", "date": "2026-04-21", "category": "hvac", "awarded_to": "Piedmont Air Solutions", "awarded_total": 620, "lowest_bidder": "CoolFlow Mechanical", "lowest_total": 560 },
+    { "job_id": "H-1029", "date": "2026-05-08", "category": "hvac", "awarded_to": "Queen City HVAC", "awarded_total": 410, "lowest_bidder": "Queen City HVAC", "lowest_total": 410 },
+    { "job_id": "H-1035", "date": "2026-05-24", "category": "hvac", "awarded_to": "Piedmont Air Solutions", "awarded_total": 605, "lowest_bidder": "CoolFlow Mechanical", "lowest_total": 545 },
+    { "job_id": "H-1041", "date": "2026-06-10", "category": "hvac", "awarded_to": "Piedmont Air Solutions", "awarded_total": 588, "lowest_bidder": "Piedmont Air Solutions", "lowest_total": 588 },
+    { "job_id": "H-1047", "date": "2026-06-27", "category": "hvac", "awarded_to": "CoolFlow Mechanical", "awarded_total": 560, "lowest_bidder": "CoolFlow Mechanical", "lowest_total": 560 },
+    { "job_id": "H-1053", "date": "2026-07-12", "category": "hvac", "awarded_to": "Piedmont Air Solutions", "awarded_total": 615, "lowest_bidder": "Queen City HVAC", "lowest_total": 348 }
+  ]
+}

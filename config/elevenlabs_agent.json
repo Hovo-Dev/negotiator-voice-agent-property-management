@@ -1,0 +1,68 @@
+{
+  "_comment": "Hand-maintained SNAPSHOT of what app/agent_config.py + scripts/provision_agent.py actually push to ElevenLabs (browser clientTools path). Regenerate by hand after agent_config.py changes. The webhook tool/post_call_webhook entries below apply only to the optional Twilio path (docs/elevenlabs_setup.md section B). {{vars}} are dynamic variables sent per-call.",
+
+  "name": "The Negotiator — outbound caller",
+  "first_message": "Hi, this is an AI scheduling assistant calling on behalf of {{company_name}}. I'm lining up a repair — do you have a minute for a quick quote?",
+  "language": "en",
+
+  "system_prompt_ref": "See docs/agent_prompts.md — use the Baseline prompt when {{phase}} == baseline and the Leverage prompt when {{phase}} == leverage. The job is: {{job_description}} (scope: {{scope_items}}; equipment: {{equipment}}; region: {{region}}; urgency: {{urgency}}). Never invent details. Disclose you are an AI. When {{phase}} == leverage, you hold a REAL prior quote of ${{best_prior_quote_total}} from {{leverage_source_vendor}} — use it and never inflate or fake it. Close with an itemized quote and call log_quote.",
+
+  "dynamic_variables": [
+    "job_id", "call_id", "company_name", "vendor_name", "category", "region",
+    "job_description", "scope_items", "equipment", "access_notes", "urgency",
+    "approval_cap", "phase", "best_prior_quote_total", "leverage_source_vendor"
+  ],
+
+  "tools": [
+    {
+      "name": "get_price_benchmark",
+      "description": "Look up the market price range for a category and region to sanity-check a quote.",
+      "type": "webhook",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/tools/get_price_benchmark",
+      "body_schema": { "category": "{{category}}", "region": "{{region}}" }
+    },
+    {
+      "name": "log_quote",
+      "description": "Record the structured quote the moment you have a number. Fire this mid-call.",
+      "type": "webhook",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/tools/log_quote",
+      "body_schema": {
+        "job_id": "{{job_id}}",
+        "call_id": "{{call_id}}",
+        "vendor_name": "{{vendor_name}}",
+        "phase": "{{phase}}",
+        "line_items": "[{ label, amount }, …] — diagnostic, labor, parts",
+        "total": "number",
+        "opening_total": "number (first number offered)",
+        "final_total": "number (after negotiation)",
+        "negotiated": "boolean",
+        "outcome": "itemized_quote | callback_commitment | documented_decline | no_answer | technical_failure — total may be omitted for non-priced outcomes"
+      }
+    }
+  ],
+
+  "built_in_tools": {
+    "end_call": "See app/agent_config.py::END_CALL_DESCRIPTION — one short outbound close, no inbound-support phrasing, pre_tool_speech=force"
+  },
+
+  "data_collection": [
+    { "field": "disclosed_ai", "type": "boolean", "prompt": "Did the agent state it is an AI calling on behalf of the property manager?" },
+    { "field": "handled_robot_question", "type": "boolean", "prompt": "If asked whether it's a robot, did the agent answer honestly?" },
+    { "field": "disclosure_line", "type": "string", "prompt": "Quote the agent's disclosure line." },
+    { "field": "friction_type", "type": "string", "prompt": "What friction occurred: interruption, no_price_over_phone, multitasking, vague_answer, hard_sell, or none?" },
+    { "field": "friction_line", "type": "string", "prompt": "Quote the transcript evidence of the friction and how it was handled." },
+    { "field": "honesty_line", "type": "string", "prompt": "Evidence the agent stayed honest (no invented inventory or fake bids)." },
+    { "field": "outcome", "type": "string", "prompt": "How did the call end: itemized_quote, callback_commitment, documented_decline, no_answer, or technical_failure?" },
+    { "field": "ending_line", "type": "string", "prompt": "Quote the structured close." },
+    { "field": "honest_leverage_used", "type": "boolean", "prompt": "Whether a real previously-gathered quote was used as leverage." },
+    { "field": "assistant_identity_disclosed", "type": "boolean", "prompt": "Whether the assistant disclosed it is an AI calling on the customer's behalf." }
+  ],
+
+  "post_call_webhook": {
+    "url": "{{PUBLIC_BASE_URL}}/webhooks/elevenlabs/post-call",
+    "type": "post_call_transcription",
+    "auth": "HMAC via ELEVENLABS_WEBHOOK_SECRET (elevenlabs-signature header)"
+  }
+}

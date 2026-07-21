@@ -1,0 +1,15 @@
+{
+  "_comment": "Ground-truth price benchmarks per (category, region). Source pattern: Angi/Thumbtack/HomeAdvisor public cost guides. Swap this file to change the vertical's pricing reality. Amounts in USD, per-job for a single repair visit.",
+  "benchmarks": [
+    { "category": "hvac", "region": "charlotte-nc", "low": 280, "median": 520, "high": 1150 },
+    { "category": "hvac", "region": "raleigh-nc", "low": 300, "median": 540, "high": 1200 },
+    { "category": "plumbing", "region": "charlotte-nc", "low": 150, "median": 340, "high": 900 },
+    { "category": "plumbing", "region": "raleigh-nc", "low": 160, "median": 360, "high": 950 },
+    { "category": "electrical", "region": "charlotte-nc", "low": 180, "median": 400, "high": 1100 },
+    { "category": "electrical", "region": "raleigh-nc", "low": 190, "median": 420, "high": 1150 },
+    { "category": "appliance-repair", "region": "charlotte-nc", "low": 130, "median": 280, "high": 650 },
+    { "category": "general", "region": "charlotte-nc", "low": 120, "median": 300, "high": 800 },
+    { "category": "general", "region": "raleigh-nc", "low": 130, "median": 320, "high": 850 },
+    { "category": "roofing", "region": "charlotte-nc", "low": 350, "median": 900, "high": 4500 }
+  ]
+}

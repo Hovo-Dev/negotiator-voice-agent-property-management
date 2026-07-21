@@ -1,0 +1,80 @@
+{
+  "job_spec_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "job_spec",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["description"],
+    "properties": {
+      "job_id": { "type": "string" },
+      "category": {
+        "type": "string",
+        "enum": ["hvac", "plumbing", "electrical", "appliance-repair", "general", "roofing"]
+      },
+      "region": { "type": "string", "description": "kebab-case region key matching price_benchmarks, e.g. charlotte-nc" },
+      "unit_type": { "type": "string", "description": "e.g. '2-bed rental unit', 'single-family home'" },
+      "address_hint": { "type": "string", "description": "which property/unit, e.g. 'Unit 4B'" },
+      "description": { "type": "string", "minLength": 1 },
+      "equipment": { "type": "string", "description": "system + approx age, e.g. 'central AC, ~8yr'" },
+      "occupied": { "type": ["boolean", "null"], "description": "is the unit tenant-occupied?" },
+      "scope_items": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Concrete, comparable scope so every vendor quotes the same work"
+      },
+      "access_notes": { "type": "string", "description": "how the tech gets in: lockbox, gate code, tenant window, roof/attic" },
+      "urgency": { "type": "string", "enum": ["routine", "urgent", "emergency"] },
+      "approval_cap": { "type": ["number", "null"], "description": "not-to-exceed $ before the PM must sign off; also the Phase-B negotiation lever" },
+      "preferred_time": { "type": "string" },
+      "warranty_note": { "type": "string" },
+      "confirmed": { "type": "boolean", "default": false },
+      "status": {
+        "type": "string",
+        "enum": ["draft", "confirmed", "negotiating", "complete"],
+        "default": "draft"
+      }
+    }
+  },
+  "quote_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "quote",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["job_id", "vendor_name", "line_items", "phase", "outcome"],
+    "properties": {
+      "quote_id": { "type": "string" },
+      "job_id": { "type": "string" },
+      "call_id": { "type": "string" },
+      "vendor_name": { "type": "string" },
+      "vendor_phone": { "type": "string" },
+      "is_preferred_vendor": { "type": "boolean", "default": false },
+      "line_items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "amount"],
+          "properties": {
+            "label": { "type": "string" },
+            "amount": { "type": "number" }
+          }
+        }
+      },
+      "total": { "type": ["number", "null"], "description": "Required for itemized_quote; null for non-priced outcomes" },
+      "currency": { "type": "string", "default": "USD" },
+      "phase": { "type": "string", "enum": ["baseline", "leverage"] },
+      "opening_total": { "type": ["number", "null"], "description": "First number offered before negotiation" },
+      "final_total": { "type": ["number", "null"], "description": "Number after leverage/negotiation" },
+      "negotiated": { "type": "boolean", "default": false },
+      "outcome": {
+        "type": "string",
+        "enum": ["itemized_quote", "callback_commitment", "documented_decline", "no_answer", "technical_failure"],
+        "description": "Every call must end in one of these structured outcomes"
+      },
+      "red_flags": {
+        "type": "array",
+        "items": { "type": "string" }
+      }
+    }
+  }
+}

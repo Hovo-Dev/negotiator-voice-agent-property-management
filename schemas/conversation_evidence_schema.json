@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "conversation_evidence",
+  "description": "Per-call compliance evidence for the brief's four Conversation Requirement points. One record per call; each field cites the transcript turn(s) that satisfy it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["call_id", "disclosure", "friction_survived", "honesty_constraint", "structured_ending"],
+  "properties": {
+    "call_id": { "type": "string" },
+    "disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["disclosed_ai", "line"],
+      "properties": {
+        "disclosed_ai": { "type": "boolean", "description": "Did the agent state it is an AI calling on behalf of the customer?" },
+        "handled_robot_question": { "type": "boolean", "description": "If asked 'am I talking to a robot?', did it answer honestly?" },
+        "line": { "type": "string", "description": "The exact disclosure line from the transcript" }
+      }
+    },
+    "friction_survived": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["friction_type", "line"],
+      "properties": {
+        "friction_type": {
+          "type": "string",
+          "enum": ["interruption", "no_price_over_phone", "multitasking", "vague_answer", "hard_sell", "none"]
+        },
+        "line": { "type": "string", "description": "Transcript evidence of the friction and how the agent handled it" }
+      }
+    },
+    "honesty_constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["invented_inventory", "invented_bid", "line"],
+      "properties": {
+        "invented_inventory": { "type": "boolean", "description": "MUST be false — agent never fabricates job details" },
+        "invented_bid": { "type": "boolean", "description": "MUST be false — leverage cites a real prior quote only" },
+        "leverage_source_call_id": { "type": "string", "description": "The real prior call whose quote was used as leverage, if any" },
+        "line": { "type": "string", "description": "Transcript evidence the agent stayed within honesty constraints" }
+      }
+    },
+    "structured_ending": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outcome", "line"],
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": ["itemized_quote", "callback_commitment", "documented_decline", "no_answer", "technical_failure"]
+        },
+        "line": { "type": "string", "description": "Transcript evidence of the structured close (never 'they said around two thousand')" }
+      }
+    }
+  }
+}

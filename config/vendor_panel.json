@@ -1,0 +1,91 @@
+{
+  "_comment": "The property manager's existing vendor panel: category -> ordered list of vendors. No discovery/Places/Yelp step is needed for this vertical because the customer already has relationships. Order matters for the demo: the Caller runs the first two vendors as parallel baseline calls (Phase A) and the third as the sequential leverage call (Phase B). The _sim_profile block is ONLY read by SimulatedCallDriver; a real ElevenLabsCallDriver ignores it.",
+  "company_name": "Cardinal Property Management",
+  "panel": {
+    "hvac": [
+      {
+        "name": "Piedmont Air Solutions",
+        "phone": "+1-704-555-0148",
+        "is_preferred_vendor": true,
+        "_sim_profile": {
+          "style": "tough",
+          "base_multiplier": 1.13,
+          "reservation_multiplier": 1.05,
+          "flat_fees": [{ "label": "Diagnostic fee", "amount": 89 }],
+          "upsell_extras": [],
+          "personality_notes": "Firm, professional, gives a number quickly and holds it. Barely moves on leverage."
+        }
+      },
+      {
+        "name": "Queen City HVAC",
+        "phone": "+1-704-555-0172",
+        "is_preferred_vendor": false,
+        "_sim_profile": {
+          "style": "stonewaller",
+          "base_multiplier": 0.62,
+          "reservation_multiplier": 0.60,
+          "flat_fees": [],
+          "upsell_extras": [],
+          "personality_notes": "Resists giving a number over the phone, then offers a suspiciously low range. Classic lowball-then-upcharge."
+        }
+      },
+      {
+        "name": "CoolFlow Mechanical",
+        "phone": "+1-980-555-0109",
+        "is_preferred_vendor": false,
+        "_sim_profile": {
+          "style": "upseller",
+          "base_multiplier": 1.30,
+          "reservation_multiplier": 1.07,
+          "flat_fees": [{ "label": "Diagnostic fee", "amount": 89 }],
+          "upsell_extras": [
+            { "label": "Recommended surge protector", "amount": 120 },
+            { "label": "Annual filter package", "amount": 60 }
+          ],
+          "personality_notes": "Pads the quote with add-ons, but has real margin to cut. Drops hard once leverage is applied and upsells are challenged."
+        }
+      }
+    ],
+    "plumbing": [
+      {
+        "name": "Metro Plumbing Co",
+        "phone": "+1-704-555-0201",
+        "is_preferred_vendor": true,
+        "_sim_profile": {
+          "style": "tough",
+          "base_multiplier": 1.10,
+          "reservation_multiplier": 1.02,
+          "flat_fees": [{ "label": "Service call", "amount": 79 }],
+          "upsell_extras": [],
+          "personality_notes": "Firm."
+        }
+      },
+      {
+        "name": "Blue Ridge Plumbers",
+        "phone": "+1-704-555-0233",
+        "is_preferred_vendor": false,
+        "_sim_profile": {
+          "style": "upseller",
+          "base_multiplier": 1.22,
+          "reservation_multiplier": 1.00,
+          "flat_fees": [{ "label": "Service call", "amount": 79 }],
+          "upsell_extras": [{ "label": "Camera inspection", "amount": 95 }],
+          "personality_notes": "Adds inspections."
+        }
+      },
+      {
+        "name": "Catawba Drain Experts",
+        "phone": "+1-980-555-0288",
+        "is_preferred_vendor": false,
+        "_sim_profile": {
+          "style": "stonewaller",
+          "base_multiplier": 0.95,
+          "reservation_multiplier": 0.88,
+          "flat_fees": [],
+          "upsell_extras": [],
+          "personality_notes": "Evasive on price."
+        }
+      }
+    ]
+  }
+}
