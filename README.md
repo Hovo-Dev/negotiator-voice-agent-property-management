@@ -4,6 +4,10 @@
 
 Built for the **ElevenLabs × Hack-Nation "The Negotiator"** challenge (6th Global AI Hackathon).
 
+![Demo: load a job, authorize outreach, run the negotiation, get a ranked report with red-flag and favoritism warnings](docs/demo.gif)
+
+*Recorded straight from the running app: confirm the job → authorize outreach → the agent calls the vendor panel (disclosure, friction handling, a live leverage-driven price drop) → a ranked report flags a lowball quote and a favoritism pattern automatically.*
+
 ---
 
 ## The problem
