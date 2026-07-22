@@ -51,6 +51,12 @@ This repo is an **in-memory MVP** — the full loop runs on Python dicts/lists (
 - **Simulated** (default): scripted vendor counter-agents with distinct negotiation styles (tough / stonewaller / upseller), so the entire loop — including the live price-drop moment — runs deterministically offline, no accounts needed.
 - **Real voice** (ElevenLabs, browser WebRTC): a genuine voice conversation, no phone number required. The agent is provisioned from code (`scripts/provision_agent.py`) — prompt, tools, and guardrails are version-controlled, not hand-configured in a dashboard.
 
+### Real ElevenLabs voice — verified, not simulated
+
+![Real ElevenLabs voice call: genuine WebRTC session, real speech-to-text, real LLM reasoning, and a real itemized quote logged via tool-calling](docs/real-voice-demo.gif)
+
+*A real, unscripted proof: a live WebRTC session against the actual ElevenLabs agent, with a synthesized vendor voice standing in for the human side. The agent's speech-to-text genuinely transcribes the spoken price, its LLM reasons over that transcript to confirm the itemized total out loud, and it calls the real `log_quote` tool — landing a proper structured `Quote` (diagnostic $89 / labor $400 / parts $188 / total $677) in the same backend/report pipeline the rest of the app uses. Not a script — the actual non-simulated call path, working end to end.*
+
 ## The three modules (code)
 
 1. **Estimator** (`app/estimator.py`) — free text / document / structured intake → a validated `job_spec`. The user confirms before any calls run.
